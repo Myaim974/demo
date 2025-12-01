@@ -1,0 +1,258 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "SFE Réunion Pro",
+      "email": "sfe@pro.re",
+      "password": "123",
+      "role": "pro",
+      "job": "Climatisation",
+      "location": "Saint-Denis",
+      "rating": 4.9,
+      "isPremium": true,
+      "avatar": "https://randomuser.me/api/portraits/men/32.jpg",
+      "subscriptionPlan": "elite"
+    },
+    {
+      "id": 99,
+      "name": "Michel Dupont",
+      "email": "client@test.re",
+      "password": "123",
+      "role": "client",
+      "location": "Saint-Denis",
+      "isPremium": true,
+      "avatar": "https://randomuser.me/api/portraits/men/1.jpg"
+    },
+    {
+      "id": 999,
+      "name": "Ivan Administrateur",
+      "email": "admin@myaim.re",
+      "password": "admin",
+      "role": "admin",
+      "isPremium": true,
+      "avatar": "https://cdn-icons-png.flaticon.com/512/2942/2942813.png"
+    },
+    {
+      "id": 1763909138842,
+      "name": "Ivan Hoarau",
+      "email": "four@test.re",
+      "password": "123",
+      "role": "supplier",
+      "location": "Saint-Denis",
+      "phone": "0692123456",
+      "siret": null,
+      "job": "Matériaux Gros Oeuvre",
+      "exp": null,
+      "rating": 5,
+      "reviews": 0,
+      "price": "€€",
+      "speed": "Standard",
+      "avatar": "https://www.w3schools.com/howto/img_avatar.png",
+      "isPremium": false,
+      "isRGE": false
+    },
+    {
+      "id": 1764087691086,
+      "name": "dimitri Hoarau",
+      "email": "ivan@2",
+      "password": "123",
+      "role": "seeker",
+      "location": "Saint-Denis",
+      "phone": "0692123456",
+      "siret": null,
+      "job": "Plombier",
+      "exp": "3",
+      "rating": 5,
+      "reviews": 0,
+      "price": "€€",
+      "speed": "Standard",
+      "avatar": "https://www.w3schools.com/howto/img_avatar.png",
+      "isPremium": true,
+      "isRGE": false,
+      "subscriptionPlan": "seeker"
+    },
+    {
+      "id": 1764087727280,
+      "name": "dimitri Hoarau",
+      "email": "ivan@3",
+      "password": "123",
+      "role": "supplier",
+      "location": "Saint-Denis",
+      "phone": "0692123456",
+      "siret": null,
+      "job": "Matériaux Gros Oeuvre",
+      "exp": null,
+      "rating": 5,
+      "reviews": 0,
+      "price": "€€",
+      "speed": "Standard",
+      "avatar": "https://www.w3schools.com/howto/img_avatar.png",
+      "isPremium": false,
+      "isRGE": false
+    }
+  ],
+  "jobs": [
+    {
+      "id": 1763892339304,
+      "clientId": "client@test.re",
+      "clientName": "Michel Dupont",
+      "title": "Construction Immeuble R+3",
+      "category": "Maçonnerie",
+      "budget": "50000",
+      "desc": "",
+      "location": "Saint-Denis",
+      "status": "Ouvert",
+      "views": 0,
+      "contacts": 0,
+      "date": "23/11/2025"
+    },
+    {
+      "id": 101,
+      "clientId": "client@test.re",
+      "clientName": "Michel Dupont",
+      "title": "Installation Split 12000 BTU",
+      "category": "Climatisation",
+      "location": "Saint-Denis",
+      "desc": "Besoin d'une installation rapide pour des bureaux.",
+      "status": "Ouvert",
+      "budget": "1500",
+      "views": 12,
+      "contacts": 2,
+      "date": "20/11/2025"
+    }
+  ],
+  "equipments": [
+    {
+      "id": 501,
+      "ownerId": "client@test.re",
+      "name": "Climatiseur Salon",
+      "brand": "Samsung",
+      "type": "Split Inverter",
+      "installDate": "12/01/2024",
+      "nextService": "12/07/2025",
+      "status": "Bon état"
+    }
+  ],
+  "messages": [
+    {
+      "sender": "user",
+      "text": "bonjour j'ai une chambre de 20m2 il faur qu'elle puissance de clims ",
+      "time": "12:46"
+    },
+    {
+      "sender": "user",
+      "text": "bonjour j'ai une chambre de 20m2 quelle puissance me faut t'il ",
+      "time": "12:48"
+    },
+    {
+      "sender": "user",
+      "text": "bonjours",
+      "time": "12:50"
+    },
+    {
+      "sender": "user",
+      "text": "bonjours",
+      "time": "12:50"
+    },
+    {
+      "sender": "user",
+      "text": "bonjours",
+      "time": "12:55"
+    },
+    {
+      "sender": "user",
+      "text": "bonjours",
+      "time": "12:55"
+    },
+    {
+      "sender": "user",
+      "text": "bonjours",
+      "time": "12:56"
+    },
+    {
+      "sender": "user",
+      "text": "bonjours",
+      "time": "12:56"
+    },
+    {
+      "sender": "user",
+      "text": "bonjour",
+      "time": "12:58"
+    },
+    {
+      "sender": "ai",
+      "text": "Bonjour ! Pas de problème, pour une chambre de 20m2, il vous faut environ 12 000 BTU. Avez-vous d'autres questions sur les climatiseurs ?",
+      "time": "12:58"
+    },
+    {
+      "sender": "user",
+      "text": "salut",
+      "time": "13:03"
+    },
+    {
+      "sender": "ai",
+      "text": "Salut ! Comment puis-je vous aider aujourd'hui ?",
+      "time": "13:03"
+    },
+    {
+      "sender": "user",
+      "text": "bonjours",
+      "time": "13:13"
+    },
+    {
+      "sender": "ai",
+      "text": "Bonjour ! Avez-vous besoin d'aide pour choisir une climatisation pour votre espace ?",
+      "time": "13:13"
+    },
+    {
+      "sender": "user",
+      "text": "bonjours",
+      "time": "18:18"
+    },
+    {
+      "sender": "ai",
+      "text": "Bonjour ! Si vous me donnez la surface de la pièce à climatiser ainsi que l'âge de la climatisation actuelle, je pourrai estimer les économies d'énergie potentielles pour vous.",
+      "time": "18:18"
+    },
+    {
+      "sender": "user",
+      "text": "25m2 9000btu 6ans",
+      "time": "18:18"
+    },
+    {
+      "sender": "ai",
+      "text": "Parfait, avec une surface de 25m2 et une climatisation de 9000 BTU âgée de 6 ans, je peux estimer les économies d'énergie potentielles. En utilisant le prix moyen du kWh à La Réunion de 0.25€, les économies annuelles pourraient être d'environ 75€.",
+      "time": "18:18"
+    },
+    {
+      "sender": "user",
+      "text": "merci",
+      "time": "18:40"
+    },
+    {
+      "sender": "ai",
+      "text": "De rien ! N'hésitez pas si vous avez d'autres questions. Bonne journée à vous !",
+      "time": "18:40"
+    },
+    {
+      "sender": "user",
+      "text": "bonjour",
+      "time": "20:15"
+    },
+    {
+      "sender": "ai",
+      "text": "Bonjour ! Comment puis-je vous aider aujourd'hui ?",
+      "time": "20:15"
+    },
+    {
+      "sender": "user",
+      "text": "peut tu me faire un devis",
+      "time": "20:16"
+    },
+    {
+      "sender": "ai",
+      "text": "Bien sûr, pour établir un devis, j'aurais besoin de quelques informations supplémentaires. Pouvez-vous me donner la surface de la pièce à climatiser et la puissance de climatisation souhaitée ? Je pourrai ainsi vous donner une fourchette de prix.",
+      "time": "20:16"
+    }
+  ]
+}

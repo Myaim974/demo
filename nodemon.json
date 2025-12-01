@@ -1,0 +1,4 @@
+{
+  "ignore": ["database.json"],
+  "ext": "js,json,html,css"
+}

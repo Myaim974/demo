@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyAim - L'Excellence du BTP à la Réunion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-brand-bg text-gray-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <div id="toast" class="flex items-center gap-4">
+        <div id="toast-icon"><i class="fa-solid fa-circle-check text-brand-success text-xl"></i></div>
+        <span id="toast-message">Notification</span>
+    </div>
+
+    <nav class="bg-white/80 backdrop-blur-md border-b border-gray-100 sticky top-0 z-40 transition-all duration-300" id="main-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center cursor-pointer group" onclick="location.reload()">
+                    <div class="bg-gradient-to-br from-brand-primary to-brand-primaryLight h-11 w-11 rounded-xl flex items-center justify-center text-white font-black text-xl shadow-lg shadow-blue-500/20 transition transform group-hover:scale-105">M</div>
+                    <div class="ml-3 relative bottom-0.5"><span class="block font-extrabold text-2xl text-brand-dark tracking-tight leading-none">My<span class="text-brand-primary">Aim</span></span></div>
+                    <span class="ml-2 bg-brand-accent/10 text-brand-accent text-[0.65rem] font-bold px-2 py-0.5 rounded-full tracking-wider uppercase">La Réunion</span>
+                </div>
+                <div class="flex items-center gap-8">
+                    <div id="nav-guest" class="flex items-center gap-4">
+                        <button onclick="openAuthModal('login')" class="text-gray-600 font-semibold hover:text-brand-primary transition">Se connecter</button>
+                        <button onclick="openAuthModal('register')" class="hidden md:inline-flex bg-brand-dark text-white px-6 py-3 rounded-xl font-bold hover:bg-brand-primary transition shadow-lg shadow-gray-900/10 active:scale-95">Commencer</button>
+                    </div>
+                    
+                    <div id="nav-logged" class="hidden items-center gap-6 divide-x divide-gray-200">
+                        
+                        <div class="relative pr-6">
+                            <button id="nav-chat-notification" onclick="openChatHistory()" class="text-gray-500 hover:text-brand-primary transition p-2 relative active:scale-95">
+                                <i class="fa-solid fa-bell text-xl"></i>
+                                <span id="chat-badge" class="absolute top-1 right-1 h-3 w-3 rounded-full bg-red-600 border-2 border-white hidden"></span>
+                            </button>
+                        </div>
+                        
+                        <div class="hidden md:block pr-6">
+                            <div id="status-badge" class="bg-gray-100 pl-2 pr-3 py-1.5 rounded-full border border-gray-200 flex items-center gap-2">
+                                <div class="h-2.5 w-2.5 rounded-full bg-gray-400 shadow-sm" id="status-dot"></div>
+                                <span class="text-xs font-bold text-gray-600 uppercase tracking-wider" id="status-text">Standard</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 cursor-pointer pl-6 group" onclick="openProfileModal()">
+                            <div class="text-right hidden lg:block">
+                                <div id="user-name-display" class="text-sm font-bold text-gray-900 group-hover:text-brand-primary transition">Utilisateur</div>
+                                <div id="user-role-display" class="text-xs text-gray-500 font-medium">Chargement...</div>
+                            </div>
+                            <div class="h-11 w-11 rounded-full bg-brand-primary p-0.5 shadow-md transition group-hover:shadow-lg ring-2 ring-transparent group-hover:ring-brand-primaryLight ring-offset-2"><img id="user-avatar-display" src="https://www.w3schools.com/howto/img_avatar.png" class="h-full w-full rounded-full object-cover border-2 border-white"></div>
+                        </div>
+                        <button onclick="logout()" class="text-gray-400 hover:text-red-600 pl-6 transition active:scale-90"><i class="fa-solid fa-power-off text-lg"></i></button>
+                    </div>
+                    </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="app-container" class="flex-grow w-full relative">
+        
+        <section id="page-home" class="fade-enter block">
+            <div class="hero-bg text-white py-28 md:py-36 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none"><div class="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] bg-brand-primaryLight/20 rounded-full blur-3xl animate-pulse"></div><div class="absolute bottom-[10%] right-[10%] w-[30%] h-[30%] bg-brand-accent/20 rounded-full blur-3xl"></div></div>
+                <div class="max-w-5xl mx-auto px-4 text-center relative z-10">
+                    <div class="inline-block bg-white/10 backdrop-blur-md border border-white/20 text-blue-100 text-sm font-bold px-4 py-2 rounded-full uppercase tracking-wider mb-8 shadow-xl"><i class="fa-solid fa-bolt text-brand-accent mr-2"></i> La nouvelle référence MyAim</div>
+                    <h1 class="text-5xl md:text-7xl font-black mb-8 tracking-tight leading-tight drop-shadow-lg">La confiance, <br> ça se construit <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-200 to-brand-accent">mutuellement.</span></h1>
+                    <p class="text-xl md:text-2xl text-blue-50/90 mb-12 max-w-3xl mx-auto font-medium leading-relaxed drop-shadow">Sécurisez vos chantiers. La première plateforme où Artisans et Particuliers se notent après travaux. Fini les impayés, fini le travail bâclé.</p>
+                    <div class="flex flex-col md:flex-row justify-center gap-3 md:gap-5 flex-wrap">
+                        <button onclick="openAuthModal('register', 'client')" class="group bg-white text-brand-dark hover:bg-blue-50 px-6 py-3 rounded-xl font-bold text-base shadow-xl transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2 w-full md:w-auto">
+                            <i class="fa-solid fa-house-user text-brand-primary text-lg group-hover:scale-110 transition"></i> Particulier
+                        </button>
+                        
+                        <button onclick="openAuthModal('register', 'pro')" class="group bg-gradient-to-r from-brand-primary to-brand-primaryLight text-white hover:to-brand-primary px-6 py-3 rounded-xl font-bold text-base shadow-xl shadow-blue-900/30 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2 w-full md:w-auto">
+                            <i class="fa-solid fa-helmet-safety text-lg group-hover:scale-110 transition"></i> Entreprise
+                        </button>
+                        
+                        <button onclick="openAuthModal('register', 'seeker')" class="group bg-brand-accent text-white hover:bg-orange-600 px-6 py-3 rounded-xl font-bold text-base shadow-xl shadow-orange-900/30 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2 w-full md:w-auto">
+                            <i class="fa-solid fa-user-graduate text-lg group-hover:scale-110 transition"></i> Candidat
+                        </button>
+
+                        <button onclick="openAuthModal('register', 'supplier')" class="group bg-gray-600 text-white hover:bg-gray-700 px-6 py-3 rounded-xl font-bold text-base shadow-xl shadow-gray-900/30 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2 w-full md:w-auto">
+                            <i class="fa-solid fa-boxes-packing text-lg group-hover:scale-110 transition"></i> Fournisseur
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white py-12 border-b border-gray-100 shadow-sm relative z-20">
+                <div class="max-w-7xl mx-auto px-4 flex flex-wrap justify-center md:justify-between gap-8 md:gap-16 text-gray-500 font-bold text-sm md:text-base uppercase tracking-widest">
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-shield-alt text-2xl text-brand-primary/70"></i> Assurance Décennale</div><div class="flex items-center gap-3"><i class="fa-solid fa-file-contract text-2xl text-brand-primary/70"></i> K-Bis Vérifié</div><div class="flex items-center gap-3"><i class="fa-solid fa-star-half-stroke text-2xl text-brand-primary/70"></i> Notation Double Sens</div><div class="flex items-center gap-3"><i class="fa-solid fa-lock text-2xl text-brand-primary/70"></i> Paiements Sécurisés</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-dashboard-client" class="fade-enter hidden bg-brand-bg py-12 md:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div id="client-upgrade-banner" class="bg-gradient-to-r from-brand-dark to-blue-900 rounded-3xl p-8 text-white flex flex-col md:flex-row items-center justify-between mb-8 shadow-xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-10 -mr-10 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+                    <div class="relative z-10 mb-6 md:mb-0"><h2 class="text-2xl font-black mb-2">Débloquez l'accès aux meilleurs artisans.</h2><p class="text-blue-200">Voyez qui consulte vos projets et contactez les pros directement.</p></div>
+                    <div class="relative z-10 flex items-center gap-6"><div class="text-right hidden md:block"><div class="text-3xl font-bold">4.99€</div><div class="text-xs text-blue-200 uppercase">/ mois</div></div><button onclick="openPaymentModal('client')" class="bg-white text-brand-primary px-6 py-3 rounded-xl font-bold hover:bg-blue-50 transition shadow-lg active:scale-95"><i class="fa-solid fa-crown text-brand-accent mr-2"></i> Devenir Membre</button></div>
+                </div>
+                <div class="mb-10"><h3 class="text-2xl font-bold text-brand-dark mb-6">Statistiques de mes demandes</h3><div id="client-kpi-container" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div></div>
+                <div class="bg-gradient-to-br from-green-600 to-teal-700 rounded-3xl p-8 text-white mb-10 shadow-lg relative overflow-hidden">
+                    <div class="absolute right-0 top-0 h-full w-1/3 bg-white/10 skew-x-12 pointer-events-none"></div>
+                    <div class="relative z-10 flex flex-col md:flex-row justify-between items-center gap-6">
+                        <div>
+                            <div class="inline-flex items-center gap-2 bg-white/20 px-3 py-1 rounded-full text-xs font-bold uppercase mb-3 border border-white/20">
+                                <i class="fa-solid fa-bolt"></i> Innovation SFE
+                            </div>
+                            <h3 class="text-2xl font-black mb-2">Simulateur d'Économies d'Énergie</h3>
+                            <p class="text-green-100 max-w-lg">Discutez avec notre IA experte pour calculer combien vous pourriez économiser sur votre facture EDF en changeant de climatiseur.</p>
+                        </div>
+                        <button onclick="openEnergySimulator()" class="bg-white text-green-700 px-6 py-3 rounded-xl font-bold shadow-lg hover:bg-green-50 transition flex items-center gap-3 active:scale-95 whitespace-nowrap">
+                            <i class="fa-solid fa-robot"></i> Lancer l'analyse
+                        </button>
+                    </div>
+                </div>
+                <div class="mb-10 bg-white p-6 rounded-3xl border border-gray-100 shadow-sm">
+                    <h3 class="text-xl font-bold text-brand-dark mb-4 flex items-center"><i class="fa-solid fa-screwdriver-wrench mr-2 text-brand-primary"></i> Carnet d'Entretien Numérique</h3>
+                    <div id="client-equip-list"></div>
+                </div>
+
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 gap-4"><div><h2 class="text-3xl md:text-4xl font-black text-brand-dark tracking-tight">Mes Projets</h2><p class="text-gray-500 text-lg mt-2 font-medium">Gérez vos demandes et suivez les réponses.</p></div><button onclick="openPostJobModal()" class="bg-brand-primary text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-800 shadow-lg shadow-blue-900/20 transition flex items-center gap-3 active:scale-95"><i class="fa-solid fa-plus-circle text-lg"></i> Nouvelle demande</button></div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-4 space-y-8 order-2 lg:order-1">
+                        <div id="client-jobs-list" class="space-y-4"></div>
+                        <div class="bg-white p-8 rounded-3xl shadow-pro border border-gray-100/50">
+                            <h3 class="font-bold text-lg text-brand-dark mb-6 flex items-center"><i class="fa-solid fa-search mr-3 text-brand-primary"></i> Trouver un artisan</h3>
+                            <div class="space-y-5">
+                                <div class="relative"><i class="fa-solid fa-screwdriver-wrench absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i><select id="search-job-type" class="w-full pl-12 p-4 bg-gray-50 rounded-xl border-0 ring-1 ring-gray-200 focus:ring-2 focus:ring-brand-primary transition font-medium text-gray-700 appearance-none"><option>Tous métiers</option><option>Climatisation</option><option>Plomberie</option><option>Électricité</option><option>Maçonnerie</option></select></div>
+                                <div class="relative"><i class="fa-solid fa-map-marker-alt absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i><select id="search-location" class="w-full pl-12 p-4 bg-gray-50 rounded-xl border-0 ring-1 ring-gray-200 focus:ring-2 focus:ring-brand-primary transition font-medium text-gray-700 appearance-none"><option>Toute l'île</option><option>Saint-Denis</option><option>Saint-Pierre</option><option>Saint-Gilles</option></select></div>
+                                <label class="flex items-center gap-3 p-2 bg-green-50 rounded-lg cursor-pointer border border-green-100 hover:bg-green-100 transition"><input type="checkbox" id="search-rge" class="h-5 w-5 text-brand-success rounded focus:ring-brand-success border-gray-300"><span class="text-sm font-bold text-green-800">Uniquement Artisan RGE (Éco) <i class="fa-solid fa-leaf ml-1"></i></span></label>
+                                <button onclick="searchPros()" class="w-full bg-brand-dark text-white py-4 rounded-xl font-bold hover:bg-gray-900 transition shadow-lg active:scale-95">Lancer la recherche</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-8 space-y-8 order-1 lg:order-2">
+                        <div class="flex justify-between items-center"><h3 class="font-bold text-xl text-brand-dark">Résultats de recherche</h3></div>
+                        <div id="search-results-container"><div class="bg-white rounded-3xl shadow-pro border border-gray-100/50 p-10 text-center"><i class="fa-solid fa-magnifying-glass text-4xl text-gray-200 mb-4"></i><p class="text-gray-500 font-medium">Utilisez le formulaire à gauche pour chercher un artisan.</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-dashboard-pro" class="fade-enter hidden bg-brand-bg py-12 md:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div id="pro-upgrade-banner" class="premium-pattern rounded-3xl p-10 text-white flex flex-col lg:flex-row items-center justify-between mb-12 shadow-2xl relative overflow-hidden border-t border-blue-400/20">
+                    <div class="absolute top-0 right-0 -mt-20 -mr-20 w-80 h-80 bg-brand-accent/30 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="mb-8 lg:mb-0 relative z-10 text-center lg:text-left"><h2 class="text-3xl md:text-4xl font-black mb-4 leading-tight"><span class="bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-200">Accédez à l'élite des clients.</span></h2><p class="text-blue-100 text-lg max-w-xl font-medium leading-relaxed">Débloquez les coordonnées instantanément.</p></div>
+                    <div class="flex flex-col items-center relative z-10"><div class="text-center mb-6"><div class="flex items-start justify-center"><span class="text-3xl font-bold mt-2">€</span><span class="text-6xl font-black tracking-tighter">9.99</span></div><div class="text-sm text-blue-200 font-bold uppercase tracking-wider">/ mois</div></div><button onclick="openPaymentModal('pro')" class="group bg-gradient-to-r from-brand-accent to-orange-600 text-white px-10 py-5 rounded-2xl font-black text-lg hover:shadow-2xl hover:shadow-orange-500/40 transition-all transform hover:scale-105 flex items-center gap-3"><i class="fa-solid fa-rocket text-2xl group-hover:animate-pulse"></i> Devenir Premium</button></div>
+                </div>
+                
+    <div class="flex justify-between items-center mb-6">
+        <h3 class="text-2xl font-bold text-brand-dark">Pilotage de mon activité</h3>
+        <button onclick="generateQuote()" id="btn-generate-quote" class="bg-white text-brand-primary border border-brand-primary px-4 py-2 rounded-lg font-bold text-sm hover:bg-brand-primary hover:text-white transition flex items-center gap-2"><i class="fa-solid fa-file-pdf"></i> Générer Devis</button>
+    </div>
+    
+    <div id="pro-stats-container"></div> 
+</div>
+
+                <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+                    <h3 class="text-2xl font-bold text-brand-dark">Opportunités Clients</h3>
+                    <div class="flex gap-3 w-full md:w-auto"><select id="pro-filter-category" onchange="filterProLeads()" class="bg-white border border-gray-200 text-gray-700 text-sm rounded-xl px-4 py-3 focus:ring-2 focus:ring-brand-primary outline-none shadow-sm"><option value="Tous">Tous métiers</option><option value="Climatisation">Climatisation</option><option value="Plomberie">Plomberie</option><option value="Électricité">Électricité</option></select><select id="pro-filter-location" onchange="filterProLeads()" class="bg-white border border-gray-200 text-gray-700 text-sm rounded-xl px-4 py-3 focus:ring-2 focus:ring-brand-primary outline-none shadow-sm"><option value="Toute l'île">Toute l'île</option><option value="Saint-Denis">Saint-Denis</option><option value="Saint-Pierre">Saint-Pierre</option></select></div>
+                </div>
+                <div id="pro-leads-container" class="grid gap-6"></div>
+            </div>
+        </section>
+        
+        <section id="page-dashboard-seeker" class="fade-enter hidden bg-gray-50 min-h-screen py-12">
+            <div class="max-w-5xl mx-auto px-4">
+                <div class="bg-white rounded-3xl shadow-sm border border-gray-200 p-8 mb-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h2 class="text-2xl font-black text-brand-dark">Mon Espace Carrière</h2>
+                            <p class="text-gray-500">Gérez votre visibilité auprès des artisans.</p>
+                        </div>
+                        <div class="bg-green-100 text-green-800 px-4 py-2 rounded-full font-bold text-sm flex items-center gap-2">
+                            <div class="h-2 w-2 bg-green-500 rounded-full animate-pulse"></div> Disponible
+                        </div>
+                    </div>
+                    <div id="seeker-vip-banner" class="bg-gradient-to-r from-purple-600 to-blue-600 rounded-2xl p-6 text-white flex justify-between items-center shadow-lg">
+                        <div><h3 class="font-bold text-lg mb-1"><i class="fa-solid fa-rocket mr-2"></i>Devenez Candidat V.I.P</h3><p class="text-blue-100 text-sm">Apparaissez en tête de liste des recruteurs.</p></div>
+                        <button onclick="openPaymentModal('seeker')" class="bg-white text-blue-600 px-5 py-2 rounded-xl font-bold shadow-md hover:bg-blue-50 transition">Booster (2.99€)</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-3xl border border-gray-200">
+                        <h3 class="font-bold text-brand-dark mb-4">Qui a vu mon profil ?</h3>
+                        <div id="seeker-views-list" class="space-y-3"></div> </div>
+                    <div class="bg-white p-6 rounded-3xl border border-gray-200">
+                        <h3 class="font-bold text-brand-dark mb-4">Mon CV Numérique</h3>
+                        <div class="bg-gray-50 p-4 rounded-xl text-center border-2 border-dashed border-gray-300 text-gray-400 cursor-pointer hover:border-brand-primary hover:text-brand-primary transition">
+                            <i class="fa-solid fa-cloud-arrow-up text-3xl mb-2"></i><br>Mettre à jour mon CV (PDF)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-dashboard-admin" class="fade-enter hidden bg-gray-900 min-h-screen py-12">
+            <div class="max-w-7xl mx-auto px-4">
+                
+                <div class="flex justify-between items-center mb-10">
+                    <div>
+                        <h2 class="text-3xl font-black text-white"><i class="fa-solid fa-user-secret mr-3 text-red-500"></i>Espace Administrateur</h2>
+                        <p class="text-gray-400">Supervision globale de la plateforme.</p>
+                    </div>
+                    <div class="bg-gray-800 px-6 py-3 rounded-xl border border-gray-700 text-white font-mono text-sm">
+                        <div class="flex items-center gap-2"><div class="h-2 w-2 bg-green-500 rounded-full animate-pulse"></div> Serveur En Ligne</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12" id="admin-kpi-container">
+                    </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    <div class="lg:col-span-2 bg-gray-800 rounded-3xl border border-gray-700 overflow-hidden">
+                        <div class="p-6 border-b border-gray-700 flex justify-between items-center">
+                            <h3 class="font-bold text-white text-lg">Base Utilisateurs</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-gray-400 text-sm">
+                                <thead class="bg-gray-900 text-xs uppercase font-bold text-gray-500">
+                                    <tr>
+                                        <th class="px-6 py-4">Utilisateur</th>
+                                        <th class="px-6 py-4">Rôle</th>
+                                        <th class="px-6 py-4">Statut</th>
+                                        <th class="px-6 py-4 text-right">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-users-list" class="divide-y divide-gray-700">
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800 rounded-3xl border border-gray-700 p-6">
+                        <h3 class="font-bold text-white text-lg mb-6">Flux Chantiers (Live)</h3>
+                        <div id="admin-jobs-list" class="space-y-4">
+                            </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="page-dashboard-supplier" class="fade-enter hidden bg-gray-50 min-h-screen py-12">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="flex justify-between items-end mb-8">
+                    <div><h2 class="text-3xl font-black text-brand-dark">Espace Partenaire</h2><p class="text-gray-500">Publiez vos offres exclusives pour les pros.</p></div>
+                    <button onclick="document.getElementById('form-promo').classList.toggle('hidden')" class="bg-brand-accent text-white px-6 py-3 rounded-xl font-bold shadow-lg hover:bg-orange-600 transition"><i class="fa-solid fa-plus-circle mr-2"></i> Nouvelle Promo</button>
+                </div>
+                
+                <div id="form-promo" class="hidden bg-white p-6 rounded-3xl shadow-lg border border-gray-100 mb-8 animate-fade-enter">
+                    <h3 class="font-bold text-lg mb-4">Créer une offre flash</h3>
+                    <form onsubmit="submitPromo(event)" id="form-promo" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <input type="text" id="promo-title" placeholder="Titre (ex: Déstockage Clim)" class="input-pro p-3 rounded-xl border bg-gray-50" required>
+                        <input type="text" id="promo-discount" placeholder="Remise (ex: -30%)" class="input-pro p-3 rounded-xl border bg-gray-50" required>
+                        <button type="submit" class="bg-brand-dark text-white rounded-xl font-bold hover:bg-black">Publier</button>
+                    </form>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 space-y-6" id="supplier-promos-list"></div> 
+                    
+                    <div class="bg-white p-6 rounded-3xl border border-gray-200 h-fit">
+                        <h3 class="font-bold text-brand-dark mb-4">Pilotage Performance</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between"><span class="text-gray-500">Vues totales</span><span id="stat-views" class="font-black text-2xl"></span></div>
+                            <div class="flex items-center justify-between border-b border-gray-100 pb-4"><span class="text-gray-500">Clics vers site</span><span id="stat-clicks" class="font-black text-2xl text-brand-accent"></span></div>
+                            
+                            <div class="flex items-center justify-between"><span class="text-gray-500 font-bold">Taux de Conversion (CTR)</span><span id="stat-ctr" class="font-black text-2xl text-brand-success"></span></div>
+
+                            <div class="flex items-center justify-between"><span class="text-gray-500 font-bold">Coût par Clic (CPC) Est.</span><span id="stat-cpc" class="font-black text-xl"></span></div>
+                        </div>
+                    </div>
+                    </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-brand-dark text-gray-400 pt-20 pb-10 mt-auto relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg width=\'20\' height=\'20\' viewBox=\'0 0 20 20\' xmlns=\'0 0 20 20\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\' fill-rule=\'evenodd\'%3E%3Ccircle cx=\'3\' cy=\'3\' r=\'3\'/%3E%3Ccircle cx=\'13\' cy=\'13\' r=\'3\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
+                <div class="md:col-span-5"><div class="flex items-center mb-6"><div class="bg-brand-primary h-10 w-10 rounded-xl flex items-center justify-center text-white font-black text-xl">M</div><span class="ml-3 block font-extrabold text-3xl text-white tracking-tight">My<span class="text-brand-primaryLight">Aim</span></span></div><p class="text-lg leading-relaxed mb-8 text-gray-300 font-medium max-w-md">La nouvelle norme de confiance pour le bâtiment à La Réunion.</p></div>
+                <div class="md:col-span-3"><h4 class="font-bold text-white text-lg mb-6 uppercase tracking-wider">Entreprise</h4><ul class="space-y-4 font-medium"><li><button onclick="show('modal-about')" class="hover:text-white transition flex items-center gap-2 text-left"><i class="fa-solid fa-chevron-right text-xs text-brand-primaryLight"></i> À propos</button></li><li><button onclick="show('modal-pricing')" class="hover:text-white transition flex items-center gap-2 text-left"><i class="fa-solid fa-chevron-right text-xs text-brand-primaryLight"></i> Tarifs Pro</button></li></ul></div>
+                <div class="md:col-span-4"><h4 class="font-bold text-white text-lg mb-6 uppercase tracking-wider">Contact</h4><div class="bg-white/5 p-6 rounded-2xl border border-white/10"><div class="flex items-center gap-3 mb-3"><i class="fa-solid fa-envelope text-brand-primaryLight"></i><span class="font-bold text-white">contact.hoarauivan@gmail.com</span></div><div class="text-sm font-medium">Développé par <strong class="text-white">Hoarau Ivan</strong> - BTS SFE</div></div></div>
+            </div>
+            <div class="border-t border-white/10 pt-10 flex flex-col md:flex-row justify-between items-center text-sm font-medium"><p>&copy; 2025 MyAim. Tous droits réservés. Fait avec <i class="fa-solid fa-heart text-red-500 mx-1"></i> à La Réunion.</p></div>
+        </div>
+    </footer>
+
+    <div id="modal-chat" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div class="fixed inset-0 bg-brand-dark/90 backdrop-blur-sm" onclick="closeModal('modal-chat')"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative bg-white rounded-3xl shadow-2xl w-full max-w-md p-0 animate-fade-in border border-gray-100 overflow-hidden flex flex-col h-[600px]">
+                <div class="bg-brand-dark p-4 text-white flex justify-between items-center">
+                    <div class="flex items-center gap-3"><div class="bg-green-500 h-2 w-2 rounded-full animate-pulse"></div><span class="font-bold" id="chat-title-name">Messagerie</span></div>
+                    <button onclick="closeModal('modal-chat')" class="text-white/50 hover:text-white transition"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div id="chat-messages" class="flex-grow p-4 overflow-y-auto bg-gray-50"></div>
+                <form onsubmit="sendMessage(event)" class="p-4 bg-white border-t border-gray-100 flex gap-2">
+                    <input id="chat-input" type="text" class="flex-grow p-3 bg-gray-100 rounded-xl text-sm outline-none focus:ring-2 focus:ring-brand-primary" placeholder="Votre message..." required>
+                    <button type="submit" class="bg-brand-primary text-white h-10 w-10 rounded-xl flex items-center justify-center hover:bg-blue-800 transition"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-kpi-details" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div class="fixed inset-0 bg-brand-dark/90 backdrop-blur-sm" onclick="closeModal('modal-kpi-details')"></div>
+        <div class="flex min-h-full items-center justify-center p-4"><div class="relative bg-white rounded-3xl shadow-2xl w-full max-w-md p-8 animate-fade-in border border-gray-100"><div class="flex justify-between items-center mb-6 pb-4 border-b border-gray-100"><h3 class="text-xl font-black text-brand-dark" id="modal-kpi-title">Détails</h3><button onclick="closeModal('modal-kpi-details')" class="bg-gray-100 h-10 w-10 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-200 transition"><i class="fa-solid fa-xmark text-lg"></i></button></div><div id="modal-kpi-content" class="max-h-[60vh] overflow-y-auto scrollbar-hide"></div></div></div>
+    </div>
+
+    <div id="modal-pro-details" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div class="fixed inset-0 bg-brand-dark/90 backdrop-blur-sm" onclick="closeModal('modal-pro-details')"></div>
+        <div class="flex min-h-full items-center justify-center p-4"><div class="relative bg-white rounded-3xl shadow-2xl w-full max-w-md p-8 animate-fade-in border border-gray-100"><button onclick="closeModal('modal-pro-details')" class="absolute top-6 right-6 bg-gray-100 h-10 w-10 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-200 transition z-10"><i class="fa-solid fa-xmark text-lg"></i></button><div id="modal-pro-content"></div></div></div>
+    </div>
+
+    <div id="modal-legal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div class="fixed inset-0 bg-brand-dark/90 backdrop-blur-sm" onclick="closeModal('modal-legal')"></div>
+        <div class="flex min-h-full items-center justify-center p-4"><div class="relative bg-white rounded-3xl shadow-2xl w-full max-w-2xl p-8 animate-fade-in border border-gray-100 max-h-[90vh] flex flex-col"><div class="flex justify-between items-center mb-6 border-b border-gray-100 pb-4"><h3 class="text-2xl font-black text-brand-dark"><i class="fa-solid fa-scale-balanced text-brand-primary mr-2"></i> Mentions Légales</h3><button onclick="closeModal('modal-legal')" class="bg-gray-100 h-10 w-10 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-200 transition"><i class="fa-solid fa-xmark text-lg"></i></button></div><div class="overflow-y-auto scrollbar-hide space-y-6 text-gray-600"><div><h4 class="font-bold text-brand-dark mb-2">1. Présentation du site</h4><p class="text-sm leading-relaxed">Le site <strong>MyAim</strong> est une réalisation technique personnelle à vocation de démonstration. Il s'agit d'un prototype fonctionnel illustrant des compétences en développement web et en conception d'outils pour le BTP.<br><br><strong>Développeur & Éditeur :</strong> Ivan HOARAU<br><strong>Statut :</strong> Étudiant en BTS Maintenance des Systèmes Énergétiques et Fluidiques (SFE).<br><strong>Contact :</strong> contact.hoarauivan@gmail.com</p></div><div><h4 class="font-bold text-brand-dark mb-2">2. Hébergement</h4><p class="text-sm leading-relaxed">Ce site est hébergé à titre gratuit sur une solution de déploiement statique (GitHub Pages / Vercel / Local) dans le cadre d'un portfolio étudiant.</p></div><div><h4 class="font-bold text-brand-dark mb-2">3. Propriété Intellectuelle</h4><p class="text-sm leading-relaxed">La structure générale, les textes, images animées et les outils de calcul (logique SFE) sont la propriété exclusive d'Ivan Hoarau. Toute reproduction totale ou partielle de ce site sans autorisation expresse est interdite.</p></div><div><h4 class="font-bold text-brand-dark mb-2">4. Données Personnelles</h4><p class="text-sm leading-relaxed">Ce site est une <strong>démonstration technique (Front-End)</strong>. Aucune base de données serveur n'est connectée. Les informations saisies sont stockées <strong>uniquement localement</strong> sur votre appareil (LocalStorage) pour simuler le fonctionnement de l'application.</p></div></div></div></div>
+    </div>
+
+    <div id="modal-privacy" class="fixed inset-0 z-50 hidden overflow-y-auto"><div class="fixed inset-0 bg-brand-dark/90 backdrop-blur-sm" onclick="closeModal('modal-privacy')"></div><div class="flex min-h-full items-center justify-center p-4"><div class="relative bg-white rounded-3xl shadow-2xl w-full max-w-2xl p-8 animate-fade-in border border-gray-100 max-h-[90vh] flex flex-col"><div class="flex justify-between items-center mb-6 border-b border-gray-100 pb-4"><h3 class="text-2xl font-black text-brand-dark"><i class="fa-solid fa-shield-halved text-brand-primary mr-2"></i> Confidentialité</h3><button onclick="closeModal('modal-privacy')" class="bg-gray-100 h-10 w-10 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-200 transition"><i class="fa-solid fa-xmark text-lg"></i></button></div><div class="overflow-y-auto scrollbar-hide space-y-6 text-gray-600"><div class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800"><strong>En résumé :</strong> MyAim est une démo technique. Vos données ne quittent jamais votre navigateur.</div><div><h4 class="font-bold text-brand-dark mb-2">1. Collecte des données</h4><p class="text-sm leading-relaxed">Nous n'utilisons aucun serveur backend pour ce prototype. Les informations saisies (nom, email, statut premium) sont stockées exclusivement dans le <strong>LocalStorage</strong> de votre appareil.</p></div></div></div></div></div>
+    <div id="modal-about" class="fixed inset-0 z-50 hidden overflow-y-auto"><div class="fixed inset-0 bg-brand-dark/90 backdrop-blur-sm" onclick="closeModal('modal-about')"></div><div class="flex min-h-full items-center justify-center p-4"><div class="relative bg-white rounded-3xl shadow-2xl w-full max-w-2xl p-8 animate-fade-in border border-gray-100"><div class="flex justify-between items-center mb-6"><h3 class="text-2xl font-black text-brand-dark">À propos de MyAim</h3><button onclick="closeModal('modal-about')" class="bg-gray-100 h-10 w-10 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-200 transition"><i class="fa-solid fa-xmark text-lg"></i></button></div><div class="space-y-6"><div class="flex items-center gap-6"><div class="h-24 w-24 bg-brand-primary rounded-2xl flex items-center justify-center text-white text-4xl font-black shadow-lg shrink-0">M</div><p class="text-gray-600 font-medium text-lg">"MyAim" (Ma Cible / Mon But) est né d'un constat simple : à La Réunion, la confiance entre artisans et particuliers est difficile à établir.</p></div><div class="grid grid-cols-2 gap-4"><div class="bg-gray-50 p-4 rounded-xl"><h5 class="font-bold text-brand-dark mb-1">Notre Mission</h5><p class="text-xs text-gray-500">Sécuriser la trésorerie des artisans et garantir la qualité pour les clients.</p></div><div class="bg-gray-50 p-4 rounded-xl"><h5 class="font-bold text-brand-dark mb-1">La Vision</h5><p class="text-xs text-gray-500">Devenir le standard de qualité du BTP dans l'Océan Indien d'ici 2026.</p></div></div></div></div></div></div>
+    <div id="modal-pricing" class="fixed inset-0 z-50 hidden overflow-y-auto">
+    <div class="fixed inset-0 bg-brand-dark/90 backdrop-blur-sm" onclick="closeModal('modal-pricing')"></div>
+    <div class="flex min-h-full items-center justify-center p-4">
+        
+        <div class="relative bg-brand-bg rounded-3xl shadow-2xl w-full max-w-4xl p-8 animate-fade-in border border-white/10">
+            
+            <button onclick="closeModal('modal-pricing')" class="absolute top-4 right-4 bg-gray-200 h-8 w-8 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-300 transition z-10"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="text-center mb-10">
+                <h3 class="text-3xl font-black text-brand-dark">Choisissez votre puissance</h3>
+                <p class="text-gray-500 mt-2">Changez de forfait à tout moment.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                
+                <div class="bg-white rounded-3xl p-8 shadow-sm border border-gray-200 relative">
+                    <h4 class="text-xl font-bold text-gray-500 uppercase tracking-wider mb-4">Offre Artisan</h4>
+                    <div class="flex items-baseline gap-1 mb-6">
+                        <span class="text-4xl font-black text-brand-dark">9.99€</span>
+                        <span class="text-gray-400 font-bold">/mois</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-sm font-medium text-gray-600">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-primary"></i> Accès coordonnées clients</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-primary"></i> Chantiers < 5 000€</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-primary"></i> Badge "Vérifié"</li>
+                        <li class="flex items-center gap-3 opacity-50"><i class="fa-solid fa-xmark text-gray-300"></i> Gros appels d'offres</li>
+                    </ul>
+                    <button onclick="closeModal('modal-pricing'); openPaymentModal('pro')" class="w-full bg-blue-50 text-brand-primary font-bold py-4 rounded-xl hover:bg-blue-100 transition border border-blue-100">
+                        Choisir Artisan
+                    </button>
+                </div>
+
+                <div class="bg-brand-dark text-white rounded-3xl p-8 shadow-2xl border border-gray-700 relative overflow-hidden transform md:-translate-y-4 md:scale-105">
+                    <div class="absolute top-0 right-0 bg-yellow-500 text-black text-[0.6rem] font-black px-3 py-1 rounded-bl-xl uppercase tracking-widest">Recommandé</div>
+                    
+                    <h4 class="text-xl font-bold text-yellow-500 uppercase tracking-wider mb-4 flex items-center gap-2"><i class="fa-solid fa-crown"></i> Pack Élite</h4>
+                    <div class="flex items-baseline gap-1 mb-6">
+                        <span class="text-5xl font-black text-white">49.99€</span>
+                        <span class="text-gray-400 font-bold">/mois</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-sm font-medium text-gray-300">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-yellow-500"></i> <strong>Tout le pack Artisan</strong></li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-yellow-500"></i> <strong>Chantiers > 5 000€ (Illimité)</strong></li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-yellow-500"></i> Visibilité Prioritaire</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-yellow-500"></i> Support Dédié 24/7</li>
+                    </ul>
+                    <button onclick="closeModal('modal-pricing'); openPaymentModal('elite')" class="w-full bg-gradient-to-r from-yellow-500 to-yellow-600 text-black font-bold py-4 rounded-xl hover:to-yellow-400 transition shadow-lg shadow-yellow-500/20">
+                        Devenir Élite
+                    </button>
+                </div>
+
+            </div>
+            
+            <div class="text-center mt-8 text-xs text-gray-400 font-medium">
+                <i class="fa-solid fa-shield-halved mr-1"></i> Paiement sécurisé. Facture avec TVA disponible.
+            </div>
+        </div>
+    </div>
+</div>
+    <div id="modal-blog" class="fixed inset-0 z-50 hidden overflow-y-auto"><div class="fixed inset-0 bg-brand-dark/90 backdrop-blur-sm" onclick="closeModal('modal-blog')"></div><div class="flex min-h-full items-center justify-center p-4"><div class="relative bg-white rounded-3xl shadow-2xl w-full max-w-3xl p-0 animate-fade-in border border-gray-100 overflow-hidden flex flex-col max-h-[90vh]"><div class="bg-brand-dark p-8 text-white flex justify-between items-center sticky top-0 z-10"><div><h3 class="text-2xl font-black">Journal de Développement</h3><p class="text-blue-200 text-sm">Les coulisses techniques de MyAim</p></div><button onclick="closeModal('modal-blog')" class="bg-white/10 h-10 w-10 rounded-full flex items-center justify-center text-white hover:bg-white/20 transition"><i class="fa-solid fa-xmark text-lg"></i></button></div><div class="p-8 overflow-y-auto space-y-8"><article class="border-b border-gray-100 pb-8"><div class="flex items-center gap-3 text-xs font-bold text-brand-primary mb-3 uppercase tracking-wider"><span class="bg-blue-50 px-2 py-1 rounded">Tech</span><span class="text-gray-400">21 Nov 2025</span></div><h4 class="text-xl font-bold text-brand-dark mb-3">Pourquoi une Architecture "Serverless" pour le prototype ?</h4><p class="text-gray-600 leading-relaxed mb-4">Pour cette compétition WorldSkills, j'ai fait le choix d'une architecture Front-End autonome (Vanilla JS + Tailwind). L'objectif est de démontrer la maîtrise du DOM et de la gestion d'états (State Management) sans dépendre d'une API externe complexe dans un premier temps.</p></article></div></div></div></div>
+
+    <div id="modal-auth" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div class="fixed inset-0 bg-brand-dark/90 backdrop-blur-sm transition-opacity" onclick="closeModal('modal-auth')"></div>
+        <div class="flex min-h-full items-center justify-center p-4 text-center">
+            <div class="relative transform overflow-hidden rounded-3xl bg-white text-left shadow-2xl transition-all sm:w-full sm:max-w-md animate-fade-in border border-gray-100">
+                <div class="bg-gray-50 px-8 py-6 border-b border-gray-100 flex items-center justify-between">
+                    <h3 class="text-xl font-black text-brand-dark" id="auth-title">Connexion</h3>
+                    <button onclick="closeModal('modal-auth')" class="bg-gray-200 h-8 w-8 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-300 transition"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="p-8">
+                    <div class="flex bg-gray-100 p-1.5 rounded-xl mb-8">
+                        <button onclick="switchAuthTab('login')" id="tab-login" class="flex-1 py-3 rounded-lg font-bold text-brand-primary bg-white shadow-sm transition-all">Connexion</button>
+                        <button onclick="switchAuthTab('register')" id="tab-register" class="flex-1 py-3 rounded-lg font-bold text-gray-500 hover:text-gray-700 transition-all">Inscription</button>
+                    </div>
+                    <form id="form-login" onsubmit="handleLogin(event)" class="space-y-5">
+                        <div><label class="block text-sm font-bold text-gray-700 mb-2">Email</label><div class="relative"><i class="fa-solid fa-envelope absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i><input type="email" id="login-email" class="input-pro w-full pl-12 p-4 bg-gray-50 rounded-xl border-0 ring-1 ring-gray-200 font-medium transition" placeholder="votre@email.com" required></div></div>
+                        <div><label class="block text-sm font-bold text-gray-700 mb-2">Mot de passe</label><div class="relative"><i class="fa-solid fa-lock absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i><input type="password" id="login-password" class="input-pro w-full pl-12 p-4 bg-gray-50 rounded-xl border-0 ring-1 ring-gray-200 font-medium transition" placeholder="••••••••" required></div></div>
+                        <button type="submit" class="w-full bg-brand-primary text-white font-bold py-4 rounded-xl hover:bg-blue-800 transition shadow-lg flex items-center justify-center gap-3 text-lg active:scale-95">Se connecter <i class="fa-solid fa-arrow-right"></i></button>
+                    </form>
+                    <form id="form-register" onsubmit="handleRegister(event)" class="space-y-5 hidden">
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Vous êtes ?</label>
+                       <div class="grid grid-cols-2 gap-3 mb-4">
+                            <label class="cursor-pointer group">
+                                <input type="radio" name="role" value="client" class="peer sr-only" checked onchange="toggleRegisterFields()">
+                                <div class="p-3 rounded-xl border-2 border-gray-200 peer-checked:border-brand-primary peer-checked:bg-blue-50 text-center transition-all">
+                                    <div class="text-brand-primary text-xl mb-1"><i class="fa-solid fa-house-user"></i></div>
+                                    <div class="text-xs font-bold text-gray-600 peer-checked:text-brand-primary">Client</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer group">
+                                <input type="radio" name="role" value="pro" class="peer sr-only" onchange="toggleRegisterFields()">
+                                <div class="p-3 rounded-xl border-2 border-gray-200 peer-checked:border-brand-primary peer-checked:bg-blue-50 text-center transition-all">
+                                    <div class="text-brand-primary text-xl mb-1"><i class="fa-solid fa-helmet-safety"></i></div>
+                                    <div class="text-xs font-bold text-gray-600 peer-checked:text-brand-primary">Pro</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer group">
+                                <input type="radio" name="role" value="seeker" class="peer sr-only" onchange="toggleRegisterFields()">
+                                <div class="p-3 rounded-xl border-2 border-gray-200 peer-checked:border-brand-primary peer-checked:bg-blue-50 text-center transition-all">
+                                    <div class="text-brand-primary text-xl mb-1"><i class="fa-solid fa-user-graduate"></i></div>
+                                    <div class="text-xs font-bold text-gray-600 peer-checked:text-brand-primary">Candidat</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer group">
+                                <input type="radio" name="role" value="supplier" class="peer sr-only" onchange="toggleRegisterFields()">
+                                <div class="p-3 rounded-xl border-2 border-gray-200 peer-checked:border-brand-primary peer-checked:bg-blue-50 text-center transition-all">
+                                    <div class="text-brand-primary text-xl mb-1"><i class="fa-solid fa-boxes-packing"></i></div>
+                                    <div class="text-xs font-bold text-gray-600 peer-checked:text-brand-primary">Fournisseur</div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div id="register-dynamic-fields" class="mb-4"></div>
+                        <div class="grid grid-cols-2 gap-4"><div><label class="block text-sm font-bold text-gray-700 mb-2">Prénom</label><input type="text" id="reg-firstname" class="input-pro w-full p-4 bg-gray-50 rounded-xl border-0 ring-1 ring-gray-200 font-medium" required></div><div><label class="block text-sm font-bold text-gray-700 mb-2">Nom</label><input type="text" id="reg-lastname" class="input-pro w-full p-4 bg-gray-50 rounded-xl border-0 ring-1 ring-gray-200 font-medium" required></div></div>
+                        <div><label class="block text-sm font-bold text-gray-700 mb-2">Email</label><input type="email" id="reg-email" class="input-pro w-full p-4 bg-gray-50 rounded-xl border-0 ring-1 ring-gray-200 font-medium" required></div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div><label class="block text-sm font-bold text-gray-700 mb-2">Téléphone</label><input type="text" id="reg-phone" class="input-pro w-full p-4 bg-gray-50 rounded-xl border-0 ring-1 ring-gray-200 font-medium" placeholder="0692..." required></div>
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Ville</label>
+                                <select id="reg-location" class="input-pro w-full p-4 bg-gray-50 rounded-xl border-0 ring-1 ring-gray-200 font-medium appearance-none">
+                                    <option>Saint-Denis</option><option>Saint-Pierre</option><option>Saint-Gilles</option><option>Saint-Paul</option><option>Sainte-Clotilde</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div><label class="block text-sm font-bold text-gray-700 mb-2">Mot de passe</label><input type="password" id="reg-password" class="input-pro w-full p-4 bg-gray-50 rounded-xl border-0 ring-1 ring-gray-200 font-medium" required></div>
+                        <button type="submit" class="w-full bg-brand-dark text-white font-bold py-4 rounded-xl hover:bg-gray-900 transition shadow-lg text-lg active:scale-95">Créer mon compte</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-profile" class="fixed inset-0 z-50 hidden overflow-y-auto"><div class="fixed inset-0 bg-brand-dark/90 backdrop-blur-sm" onclick="closeModal('modal-profile')"></div><div class="flex min-h-full items-center justify-center p-4"><div class="relative bg-white rounded-3xl shadow-2xl w-full max-w-md p-8 animate-fade-in border border-gray-100"><div class="flex justify-between items-center mb-8"><h3 class="text-2xl font-black text-brand-dark">Mon Profil</h3><button onclick="closeModal('modal-profile')" class="bg-gray-100 h-10 w-10 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-200 transition"><i class="fa-solid fa-xmark text-lg"></i></button></div><form onsubmit="saveProfile(event)"><div class="flex flex-col items-center mb-8"><div class="relative group"><div class="h-32 w-32 rounded-full p-1 bg-gradient-to-br from-brand-primary to-brand-primaryLight shadow-xl"><img id="preview-avatar-edit" src="https://www.w3schools.com/howto/img_avatar.png" class="h-full w-full rounded-full object-cover border-4 border-white"></div><label class="absolute bottom-1 right-1 bg-brand-dark text-white p-3 rounded-full cursor-pointer hover:bg-brand-primary transition shadow-lg group-hover:scale-110"><i class="fa-solid fa-camera"></i><input type="file" accept="image/*" class="hidden" onchange="updateAvatarPreview(event)"></label></div></div><div class="space-y-5"><div><label class="block text-sm font-bold text-gray-700 mb-2">Nom complet</label><input type="text" id="profile-name-input" class="input-pro w-full p-4 bg-gray-50 rounded-xl border-0 ring-1 ring-gray-200 font-bold text-brand-dark"></div><div><label class="block text-sm font-bold text-gray-700 mb-2">Email (Non modifiable)</label><input type="email" id="profile-email-input" class="w-full p-4 bg-gray-100 rounded-xl border-0 font-medium text-gray-500 cursor-not-allowed" disabled></div><div><label class="block text-sm font-bold text-gray-700 mb-2">Téléphone</label><input type="text" value="0693 46 61 19" class="input-pro w-full p-4 bg-gray-50 rounded-xl border-0 ring-1 ring-gray-200 font-medium"></div></div><button type="submit" class="w-full bg-brand-success text-white font-bold py-4 rounded-xl mt-8 hover:bg-green-700 transition shadow-lg flex items-center justify-center gap-2 text-lg active:scale-95"><i class="fa-solid fa-check"></i> Enregistrer</button></form></div></div></div>
+    <div id="modal-payment" class="fixed inset-0 z-50 hidden overflow-y-auto"><div class="fixed inset-0 bg-brand-dark/95 backdrop-blur-md" onclick="closeModal('modal-payment')"></div><div class="flex min-h-full items-center justify-center p-4"><div class="relative bg-brand-bg rounded-3xl shadow-2xl w-full max-w-md overflow-hidden animate-fade-in border border-white/10"><div class="bg-brand-dark p-8 text-white flex justify-between items-center relative overflow-hidden"><div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div><div class="relative z-10"><h3 class="text-xl font-black flex items-center gap-3"><i class="fa-solid fa-shield-halved text-brand-accent text-2xl"></i> Paiement</h3><p class="text-sm text-blue-200 font-medium mt-1">Activation immédiate</p></div><div class="text-right relative z-10"><div class="text-3xl font-black" id="payment-price">9.99€</div><div class="text-xs text-blue-200 uppercase font-bold">/ mois</div></div></div><div class="p-8"><div class="bg-gradient-to-br from-brand-primary to-blue-900 rounded-2xl p-6 text-white mb-8 shadow-2xl relative overflow-hidden transform transition hover:scale-105 duration-500"><div class="flex justify-between items-start mb-6"><img src="https://raw.githubusercontent.com/muhammederdem/credit-card-form/master/src/assets/images/chip.png" class="h-10 w-12 opacity-80"><i class="fa-brands fa-cc-visa text-4xl opacity-80"></i></div><div class="text-xl tracking-widest font-mono mb-6 text-shadow-sm">•••• •••• •••• 4242</div><div class="flex justify-between"><div><div class="text-[0.65rem] uppercase opacity-60 font-bold mb-1">Titulaire</div><div class="font-bold tracking-wider" id="card-name-preview">IVAN HOARAU</div></div><div><div class="text-[0.65rem] uppercase opacity-60 font-bold mb-1">Expire à</div><div class="font-bold tracking-wider">12/28</div></div></div></div><form onsubmit="processPayment(event)" class="space-y-5"><input type="hidden" id="payment-type" value="pro"><div><label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wider">Numéro de carte</label><div class="relative"><i class="fa-regular fa-credit-card absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i><input type="text" class="input-pro w-full pl-12 p-4 bg-white rounded-xl border-0 ring-1 ring-gray-200 font-medium" placeholder="0000 0000 0000 0000" required></div></div><div class="flex gap-4"><div class="flex-1"><label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wider">Expiration</label><input type="text" class="input-pro w-full p-4 bg-white rounded-xl border-0 ring-1 ring-gray-200 font-medium text-center" placeholder="MM/AA" required></div><div class="flex-1"><label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wider">CVC</label><input type="text" class="input-pro w-full p-4 bg-white rounded-xl border-0 ring-1 ring-gray-200 font-medium text-center" placeholder="123" required></div></div><button type="submit" class="w-full bg-brand-accent text-white font-black py-5 rounded-xl hover:bg-orange-700 transition flex justify-center items-center gap-3 shadow-lg text-lg uppercase tracking-wide active:scale-95 mt-6"><i class="fa-solid fa-lock"></i> Payer</button></form></div></div></div></div>
+    <div id="modal-post-job" class="fixed inset-0 z-50 hidden overflow-y-auto"><div class="fixed inset-0 bg-brand-dark/90 backdrop-blur-sm" onclick="closeModal('modal-post-job')"></div><div class="flex min-h-full items-center justify-center p-4"><div class="relative bg-white rounded-3xl shadow-2xl w-full max-w-lg p-8 animate-fade-in border border-gray-100"><div class="flex justify-between items-center mb-8"><div><h3 class="text-2xl font-black text-brand-dark">Créer une demande</h3><p class="text-gray-500 font-medium">Décrivez votre besoin aux artisans.</p></div><button onclick="closeModal('modal-post-job')" class="bg-gray-100 h-10 w-10 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-200 transition"><i class="fa-solid fa-xmark text-lg"></i></button></div><form onsubmit="submitJob(event)" id="form-post-job" class="space-y-6"><div><label class="block text-sm font-bold text-gray-700 mb-2">Titre du projet</label><input type="text" id="job-title" placeholder="Ex: Remplacement chauffe-eau solaire" class="input-pro w-full p-4 bg-gray-50 rounded-xl border-0 ring-1 ring-gray-200 font-bold text-brand-dark" required></div><div class="grid grid-cols-2 gap-6"><div><label class="block text-sm font-bold text-gray-700 mb-2">Catégorie</label><select id="job-category" class="input-pro w-full p-4 bg-gray-50 rounded-xl border-0 ring-1 ring-gray-200 font-medium appearance-none"><option>Climatisation</option><option>Plomberie</option><option>Électricité</option><option>Maçonnerie</option></select></div><div><label class="block text-sm font-bold text-gray-700 mb-2">Budget estimé (€)</label><input type="number" id="job-budget" placeholder="Ex: 1500" class="input-pro w-full p-4 bg-gray-50 rounded-xl border-0 ring-1 ring-gray-200 font-medium"></div></div><div><label class="block text-sm font-bold text-gray-700 mb-2">Description détaillée</label><textarea id="job-desc" rows="4" class="input-pro w-full p-4 bg-gray-50 rounded-xl border-0 ring-1 ring-gray-200 font-medium resize-none" placeholder="Précisez les travaux, les contraintes d'accès, etc..."></textarea></div><button type="submit" class="w-full bg-brand-primary text-white font-bold py-4 rounded-xl mt-4 hover:bg-blue-800 transition shadow-lg flex items-center justify-center gap-2 text-lg active:scale-95"><i class="fa-solid fa-paper-plane"></i> Publier la demande</button></form></div></div></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
